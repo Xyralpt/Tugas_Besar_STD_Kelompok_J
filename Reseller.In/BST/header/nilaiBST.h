@@ -43,7 +43,5 @@ adrNode findMax(BST L);
 int heightBST(BST L);
 int countNode(BST L);
 void inputTransaksi(infotypeTransaksi &x);
-#endif
-
 
 #endif // NILAIBST_H_INCLUDED
