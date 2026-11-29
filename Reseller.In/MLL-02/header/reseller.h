@@ -15,13 +15,11 @@ typedef struct elemenReseller *adrReseller;
 
 struct elemenReseller {
     infotypeReseller info;
-    adrReseller prev;
     adrReseller next;
     ListKerjaSama daftarKerjaSama;
 };
 struct ListReseller {
     adrReseller first;
-    adrReseller last;
 };
 
 bool isEmptyReseller(ListReseller L);

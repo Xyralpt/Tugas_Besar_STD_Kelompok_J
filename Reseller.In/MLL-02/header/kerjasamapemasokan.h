@@ -18,6 +18,7 @@ typedef struct elemenKerjaSama *adrKerjaSama;
 struct elemenKerjaSama {
     infotypeKerjaSama info;
     adrKerjaSama next;
+    adrKerjaSama prev;
     adrPemasok pemasok;
 };
 struct ListKerjaSama {
