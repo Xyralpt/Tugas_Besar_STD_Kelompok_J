@@ -38,6 +38,5 @@ void deleteFirstKerjaSama(ListKerjaSama &L, adrKerjaSama &p);
 void deleteLastKerjaSama(ListKerjaSama &L, adrKerjaSama &p);
 void deleteAfterKerjaSama(ListKerjaSama &L, adrKerjaSama q, adrKerjaSama &p);
 void showKerjaSama(ListKerjaSama L);
-void inputKerjaSama(infotypeKerjaSama &x);
 
 #endif // KERJASAMAPEMASOKAN_H_INCLUDED

@@ -1,16 +1,5 @@
 #include "../../header/pemasok.h"
 
-void inputReseller(infotypeReseller &x) {
-    cout << "ID Reseller : ";
-    cin >> x.idReseller;
-
-    cout << "Nama        : ";
-    cin >> x.nama;
-
-    cout << "Kontak      : ";
-    cin >> x.kontak;
-}
-
 void deleteFirstPemasok(ListPemasok &L, adrPemasok &p) {
     p = nullptr;
 

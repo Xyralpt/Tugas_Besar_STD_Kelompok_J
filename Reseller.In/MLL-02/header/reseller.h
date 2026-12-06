@@ -35,7 +35,6 @@ void deleteLastReseller(ListReseller &L, adrReseller &p);
 void deleteAfterReseller(ListReseller &L, adrReseller q, adrReseller &p);
 void showReseller(ListReseller L);
 bool isPemasokUsed(ListReseller L, adrPemasok p);
-void inputReseller(infotypeReseller &x);
 
 #endif // RESELLER_H_INCLUDED
 

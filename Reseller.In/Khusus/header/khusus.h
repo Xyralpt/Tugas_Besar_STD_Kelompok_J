@@ -1,29 +1,21 @@
 #ifndef KHUSUS_H_INCLUDED
 #define KHUSUS_H_INCLUDED
-#include "../../MLL-02/header/kerjasamapemasokan.h"
-#include "../../MLL-02/header/reseller.h"
-#include "../../BST/header/nilaiBST.h"
+#include "../MLL-02/header/reseller.h"
+#include "../MLL-02/header/nilaiBST.h"
 
-void khusus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Melakukan pengisian nilai mahasiswa dengan memilih mahasiswa dan mata kuliah tersedia.
-*/
+// utama
+void transaksiPengadaan(ListReseller &LR, BST &B)
+void simpanTransaksiBST(BST &B, infotypeBST x);
+void tampilResellerPengadaanTerbanyak(ListReseller LR, BST B);
+void tampilPendapatanAplikasi(BST B);
 
-void khusus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menyimpan nilai mahasiswake BST berdasarkan nomor resi (unik dan acak).
-*/
-
-void khusus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
-        daftar mata kuliah beserta nilai yang diperoleh
-*/
-
-void khusus4(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menghitung Indeks Prestasi Semester (IPS) mahasiswa berdasarkan nilai mata kuliah dan jumlah SKS yang
-        diambil pada semester tersebut
-*/
+// pembantu
+void insertBSTKhusus(adrBST &root, adrBST p)
+string ubahAngkaKeString(int angka)
+string generateNomorPO(BST B);
+int hitungPengadaan(adrBST root, string idReseller)
+float hitungPengeluaran(adrBST root, string idReseller)
+float hitungPendapatan(adrBST root)
+void simpanTransaksiBST(BST &B, infotypeBST x)
 
 #endif // KHUSUS_H_INCLUDED

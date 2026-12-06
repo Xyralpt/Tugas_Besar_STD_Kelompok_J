@@ -1,16 +1,5 @@
 #include "../../header/reseller.h"
 
-void inputReseller(infotypeReseller &x) {
-    cout << "ID Reseller : ";
-    cin >> x.idReseller;
-
-    cout << "Nama        : ";
-    cin >> x.nama;
-
-    cout << "Kontak      : ";
-    cin >> x.kontak;
-}
-
 void deleteFirstReseller(ListReseller &L, adrReseller &p) {
     p = nullptr;
 

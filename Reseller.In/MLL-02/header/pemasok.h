@@ -32,6 +32,5 @@ void deleteFirstPemasok(ListPemasok &L, adrPemasok &p);
 void deleteLastPemasok(ListPemasok &L, adrPemasok &p);
 void deleteAfterPemasok(ListPemasok &L, adrPemasok q, adrPemasok &p);
 void showPemasok(ListPemasok L);
-void inputPemasok(infotypePemasok &x);
 
 #endif // PEMASOK_H_INCLUDED

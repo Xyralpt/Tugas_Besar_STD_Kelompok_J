@@ -1,22 +1,5 @@
 #include "../../header/kerjasamapemasokan.h"
 
-void inputKerjaSama(infotypeKerjaSama &x) {
-    cout << "Tanggal Mulai        : ";
-    cin >> x.tanggalMulai;
-
-    cout << "Jenis Produk         : ";
-    cin >> x.jenisProduk;
-
-    cout << "Stok                 : ";
-    cin >> x.stok;
-
-    cout << "Harga Modal          : ";
-    cin >> x.hargaModal;
-
-    cout << "Ketentuan Pembayaran : ";
-    cin >> x.ketentuanPembayaran;
-}
-
 void deleteFirstKerjaSama(ListKerjaSama &L, adrKerjaSama &p) {
     p = nullptr;
 

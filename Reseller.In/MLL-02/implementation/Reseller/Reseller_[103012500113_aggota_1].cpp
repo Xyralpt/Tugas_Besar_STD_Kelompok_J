@@ -77,7 +77,6 @@ void showReseller(ListReseller L) {
     if (p == nullptr) {
         cout << "Data reseller kosong." << endl;
     }
-
     while (p != nullptr) {
         cout << "\nID Reseller : " << p->info.idReseller << endl;
         cout << "Nama        : " << p->info.nama << endl;
