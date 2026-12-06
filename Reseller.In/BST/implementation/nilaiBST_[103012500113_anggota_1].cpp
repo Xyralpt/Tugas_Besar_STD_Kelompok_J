@@ -1,39 +1,43 @@
 #include "../../BST/header/nilaiBST.h"
 #include <cmath>
 #include <stdexcept>
+#include "bst.h"
 
 bool lebihKecil(string x, string y) {
     return x < y;
 }
 
-bool isEmptyBST(BST L) {
-    return L.first == nullptr;
+bool isEmptyBST(BST B) {
+    return B.first == nullptr;
 }
 
-void createBST(BST &L) {
-    L.first = nullptr;
+// Membuat BST kosong
+void createBST(BST &B) {
+    B.first = nullptr;
 }
 
-adrNode allocateNode(infotypeTransaksi x) {
-    adrNode p = new nodeTransaksi;
+adrBST allocateNode(infotypeBST x) {
+    adrBST p;
+
+    p = new elemenBST;
     p->info = x;
     p->left = nullptr;
     p->right = nullptr;
+
     return p;
 }
 
-void deallocateNode(adrNode &p) {
-    if (p != nullptr) {
-        delete p;
-        p = nullptr;
-    }
+void deallocateNode(adrBST &p) {
+    p = nullptr;
 }
 
-adrNode findNode(BST L, string y) {
-    adrNode p = L.first;
+adrBST findNode(BST B, string nomorPO) {
+    adrBST p;
 
-    while (p != nullptr && p->info.nomorPO != y) {
-        if (lebihKecil(y, p->info.nomorPO)) {
+    p = B.first;
+
+    while (p != nullptr && p->info.nomorPO != nomorPO) {
+        if (lebihKecil(nomorPO, p->info.nomorPO)) {
             p = p->left;
         } else {
             p = p->right;
@@ -43,64 +47,75 @@ adrNode findNode(BST L, string y) {
     return p;
 }
 
-void insertBantu(adrNode &p, adrNode q) {
-    if (p == nullptr) {
-        p = q;
-    } else if (lebihKecil(q->info.nomorPO, p->info.nomorPO)) {
-        insertBantu(p->left, q);
-    } else if (lebihKecil(p->info.nomorPO, q->info.nomorPO)) {
-        insertBantu(p->right, q);
+void insertNode(adrBST &root, adrBST p) {
+    if (root == nullptr) {
+        root = p;
+    } else if (p->info.nomorPO < root->info.nomorPO) {
+        insertNode(root->left, p);
+    } else if (p->info.nomorPO > root->info.nomorPO) {
+        insertNode(root->right, p);
     } else {
-        deallocateNode(q);
+        cout << "Nomor PO sudah terdaftar." << endl;
+        deallocateNode(p);
     }
 }
 
-void insertNode(BST &L, adrNode p) {
-    if (p != nullptr) {
-        p->left = nullptr;
-        p->right = nullptr;
-        insertBantu(L.first, p);
+adrBST findMin(adrBST root) {
+    if (root == nullptr || root->left == nullptr) {
+        return root;
     }
+
+    return findMin(root->left);
 }
 
-void deleteBantu(adrNode &p, string y) {
-    if (p == nullptr) {
-        return;
+adrBST findMax(adrBST root) {
+    if (root == nullptr || root->right == nullptr) {
+        return root;
     }
 
-    if (lebihKecil(y, p->info.nomorPO)) {
-        deleteBantu(p->left, y);
-    } else if (lebihKecil(p->info.nomorPO, y)) {
-        deleteBantu(p->right, y);
-    } else {
-        adrNode q = p;
+    return findMax(root->right);
+}
 
-        if (p->left == nullptr) {
-            p = p->right;
-            deallocateNode(q);
-        } else if (p->right == nullptr) {
-            p = p->left;
-            deallocateNode(q);
+adrBST deleteNode(adrBST root, string nomorPO) {
+    adrBST p;
+
+    if (root == nullptr) {
+        return root;
+    } else if (nomorPO < root->info.nomorPO) {
+        root->left = deleteNode(root->left, nomorPO);
+    } else if (nomorPO > root->info.nomorPO) {
+        root->right = deleteNode(root->right, nomorPO);
+    } else {
+        if (root->left == nullptr) {
+            p = root;
+            root = root->right;
+            deallocateNode(p);
+        } else if (root->right == nullptr) {
+            p = root;
+            root = root->left;
+            deallocateNode(p);
         } else {
-            adrNode z = p->right;
-
-            while (z->left != nullptr) {
-                z = z->left;
-            }
-
-            p->info = z->info;
-            deleteBantu(p->right, z->info.nomorPO);
+            p = findMin(root->right);
+            root->info = p->info;
+            root->right = deleteNode(root->right, p->info.nomorPO);
         }
     }
-}
-void deleteNode(BST &L, adrNode &p) {
-    if (p != nullptr) {
-        string y = p->info.nomorPO;
-        deleteBantu(L.first, y);
-        p = nullptr;
-    }
-}
-void deleteByPO(BST &L, string y) {
-    deleteBantu(L.first, y);
+    return root;
 }
 
+int heightBST(adrBST root) {
+    if (root == nullptr) {
+        return 0;
+    }
+    if (heightBST(root->left) > heightBST(root->right)) {
+        return 1 + heightBST(root->left);
+    }
+    return 1 + heightBST(root->right);
+}
+
+int countNode(adrBST root) {
+    if (root == nullptr) {
+        return 0;
+    }
+    return 1 + countNode(root->left) + countNode(root->right);
+}

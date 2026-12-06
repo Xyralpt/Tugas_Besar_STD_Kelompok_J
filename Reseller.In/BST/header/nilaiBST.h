@@ -1,7 +1,9 @@
-#ifndef NILAIBST_H_INCLUDED
-#define NILAIBST_H_INCLUDED
-#include <string>
+
+#ifndef BST_H_INCLUDED
+#define BST_H_INCLUDED
+
 #include <iostream>
+#include <string>
 using namespace std;
 
 struct TransaksiPengadaan {
@@ -14,34 +16,37 @@ struct TransaksiPengadaan {
     string tanggalPengadaan;
     string statusPengadaan;
 };
-typedef TransaksiPengadaan infotypeTransaksi;
-typedef struct nodeTransaksi *adrNode;
 
-struct nodeTransaksi {
-    infotypeTransaksi info;
-    adrNode left;
-    adrNode right;
+typedef TransaksiPengadaan infotypeBST;
+typedef struct elemenBST *adrBST;
+
+struct elemenBST {
+    infotypeBST info;
+    adrBST left;
+    adrBST right;
 };
+
 struct BST {
-    adrNode first;
+    adrBST first;
 };
 
 bool lebihKecil(string x, string y);
-bool isEmptyBST(BST L);
-void createBST(BST &L);
-adrNode allocateNode(infotypeTransaksi x);
-void deallocateNode(adrNode &p);
-adrNode findNode(BST L, string y);
-void insertNode(BST &L, adrNode p);
-void deleteNode(BST &L, adrNode &p);
-void deleteByPO(BST &L, string y);
-void inOrder(BST L);
-void preOrder(BST L);
-void postOrder(BST L);
-adrNode findMin(BST L);
-adrNode findMax(BST L);
-int heightBST(BST L);
-int countNode(BST L);
-void inputTransaksi(infotypeTransaksi &x);
+bool isEmptyBST(BST B);
+void createBST(BST &B);
+adrBST allocateNode(infotypeBST x);
+void deallocateNode(adrBST &p);
+
+adrBST findNode(BST B, string nomorPO);
+void insertNode(BST &B, adrBST p);
+adrBST deleteNode(adrBST root, string nomorPO);
+
+void inOrder(BST B);
+void preOrder(BST B);
+void postOrder(BST B);
+
+adrBST findMin(adrBST root);
+adrBST findMax(adrBST root);
+int heightBST(adrBST root);
+int countNode(adrBST root);
 
 #endif // NILAIBST_H_INCLUDED
