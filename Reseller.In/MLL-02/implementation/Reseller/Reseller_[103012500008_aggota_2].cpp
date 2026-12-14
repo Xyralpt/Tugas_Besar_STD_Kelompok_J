@@ -29,6 +29,7 @@ void deleteLastReseller(ListReseller &L, adrReseller &p) {
         }
         if (p != nullptr) {
         p->next = nullptr;
+        }
     }
 }
 
