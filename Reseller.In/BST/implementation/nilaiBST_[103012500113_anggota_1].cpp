@@ -1,7 +1,4 @@
 #include "../../BST/header/nilaiBST.h"
-#include <cmath>
-#include <stdexcept>
-#include "bst.h"
 
 bool lebihKecil(string x, string y) {
     return x < y;
@@ -43,16 +40,18 @@ adrBST findNode(BST B, string nomorPO) {
             p = p->right;
         }
     }
-
     return p;
 }
 
 void insertNode(adrBST &root, adrBST p) {
+    if (p == nullptr) {
+        return;
+    }
     if (root == nullptr) {
         root = p;
-    } else if (p->info.nomorPO < root->info.nomorPO) {
+    } else if (lebihKecil(p->info.nomorPO, root->info.nomorPO)) {
         insertNode(root->left, p);
-    } else if (p->info.nomorPO > root->info.nomorPO) {
+    } else if (lebihKecil(root->info.nomorPO, p->info.nomorPO)) {
         insertNode(root->right, p);
     } else {
         cout << "Nomor PO sudah terdaftar." << endl;

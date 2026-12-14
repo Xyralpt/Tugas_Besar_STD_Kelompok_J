@@ -27,6 +27,7 @@ void deleteLastPemasok(ListPemasok &L, adrPemasok &p) {
             p = q->next;
             q->next = nullptr;
         }
+        p->next = nullptr;
     }
 }
 

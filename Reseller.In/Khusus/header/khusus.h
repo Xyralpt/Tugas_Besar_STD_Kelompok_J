@@ -16,6 +16,5 @@ string generateNomorPO(BST B);
 int hitungPengadaan(adrBST root, string idReseller)
 float hitungPengeluaran(adrBST root, string idReseller)
 float hitungPendapatan(adrBST root)
-void simpanTransaksiBST(BST &B, infotypeBST x)
 
 #endif // KHUSUS_H_INCLUDED

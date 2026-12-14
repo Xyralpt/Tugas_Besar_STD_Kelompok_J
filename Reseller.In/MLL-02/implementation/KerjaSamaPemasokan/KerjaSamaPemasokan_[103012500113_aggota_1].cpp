@@ -38,8 +38,7 @@ adrKerjaSama findKerjaSama(ListKerjaSama L, string y) {
 adrKerjaSama findKerjaSamaByPemasok(ListKerjaSama L, string y) {
     adrKerjaSama p = L.first;
 
-    while (p != nullptr &&
-           (p->pemasok == nullptr || p->pemasok->info.idPemasok != y)) {
+    while (p != nullptr &&(p->pemasok == nullptr || p->pemasok->info.idPemasok != y)) {
         p = p->next;
     }
 

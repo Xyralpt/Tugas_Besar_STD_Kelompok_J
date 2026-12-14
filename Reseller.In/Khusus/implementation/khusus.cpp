@@ -180,5 +180,3 @@ void tampilPendapatanAplikasi(BST B) {
     cout << "Total pendapatan   : " << total << endl;
 }
 
-#endif
-

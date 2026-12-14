@@ -1,6 +1,5 @@
-
-#ifndef BST_H_INCLUDED
-#define BST_H_INCLUDED
+#ifndef NILAI_BST_H_INCLUDED
+#define NILAI_BST_H_INCLUDED
 
 #include <iostream>
 #include <string>
@@ -37,12 +36,12 @@ adrBST allocateNode(infotypeBST x);
 void deallocateNode(adrBST &p);
 
 adrBST findNode(BST B, string nomorPO);
-void insertNode(BST &B, adrBST p);
+void insertNode(adrBST &root, adrBST p);
 adrBST deleteNode(adrBST root, string nomorPO);
 
-void inOrder(BST B);
-void preOrder(BST B);
-void postOrder(BST B);
+void inOrder(adrBST root);
+void preOrder(adrBST root);
+void postOrder(adrBST root);
 
 adrBST findMin(adrBST root);
 adrBST findMax(adrBST root);

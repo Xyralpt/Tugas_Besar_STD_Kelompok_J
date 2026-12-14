@@ -1,37 +1,25 @@
 #include "../../BST/header/nilaiBST.h"
 
-void inOrder(BST B) {
-    if (B.first != nullptr) {
-        adrBST p;
-
-        p = B.first;
-
-        inOrder(BST{p->left});
-        cout << p->info.nomorPO << " ";
-        inOrder(BST{p->right});
+void inOrder(adrBST root) {
+    if (root != nullptr) {
+        inOrder(root->left);
+        cout << root->info.nomorPO << endl;
+        inOrder(root->right);
     }
 }
 
-void preOrder(BST B) {
-    if (B.first != nullptr) {
-        adrBST p;
-
-        p = B.first;
-
-        cout << p->info.nomorPO << " ";
-        preOrder(BST{p->left});
-        preOrder(BST{p->right});
+void preOrder(adrBST root) {
+    if (root != nullptr) {
+        cout << root->info.nomorPO << endl;
+        preOrder(root->left);
+        preOrder(root->right);
     }
 }
 
-void postOrder(BST B) {
-    if (B.first != nullptr) {
-        adrBST p;
-
-        p = B.first;
-
-        postOrder(BST{p->left});
-        postOrder(BST{p->right});
-        cout << p->info.nomorPO << " ";
+void postOrder(adrBST root) {
+    if (root != nullptr) {
+        postOrder(root->left);
+        postOrder(root->right);
+        cout << root->info.nomorPO << endl;
     }
 }
