@@ -1,4 +1,4 @@
-#include "../../Headers/Khusus/khusus.h"
+#include "../header/khusus.h"
 #include <iostream>
 using namespace std;
 
