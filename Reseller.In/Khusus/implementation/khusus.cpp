@@ -73,52 +73,116 @@ float hitungPendapatan(adrBST root) {
     return (root->info.totalBiaya * 0.05) + hitungPendapatan(root->left) + hitungPendapatan(root->right);
 }
 
+
 void transaksiPengadaan(ListReseller &LR, BST &B) {
     adrReseller r;
     adrKerjaSama k;
+    adrKerjaSama pilihanKerjaSama;
     infotypeBST x;
 
-    int jumlahBarang = 1;
-    int transaksiBerhasil = 0;
+    string idReseller;
+    string idPemasok;
+    int jumlahBarang;
+    int adaPemasok = 0;
 
-    r = LR.first;
+    if (LR.first == nullptr) {
+        cout << "Belum ada data reseller." << endl;
+    } else {
+        cout << "\n===== DAFTAR RESELLER =====" << endl;
+        showReseller(LR);
 
-    while (r != nullptr) {
-        k = r->daftarKerjaSama.first;
+        cout << "\nMasukkan ID Reseller: ";
+        cin >> idReseller;
 
-        while (k != nullptr) {
-            if (k->pemasok != nullptr && k->info.stok >= jumlahBarang) {
+        r = findReseller(LR, idReseller);
 
-                x.nomorPO = generateNomorPO(B);
-                x.idReseller = r->info.idReseller;
-                x.idPemasok = k->pemasok->info.idPemasok;
-                x.namaProduk = k->info.jenisProduk;
-                x.jumlahBarang = jumlahBarang;
-                x.totalBiaya = jumlahBarang * k->info.hargaModal;
-                x.tanggalPengadaan = k->info.tanggalMulai;
-                x.statusPengadaan = "Berhasil";
+        if (r == nullptr) {
+            cout << "Reseller tidak ditemukan." << endl;
+        } else {
+            cout << "\nReseller dipilih: "
+                 << r->info.nama << endl;
 
-                simpanTransaksiBST(B, x);
+            cout << "\n===== DAFTAR PEMASOK RESELLER =====" << endl;
 
-                k->info.stok = k->info.stok - jumlahBarang;
+            k = r->daftarKerjaSama.first;
 
-                transaksiBerhasil++;
+            while (k != nullptr) {
+                if (k->pemasok != nullptr) {
+                    cout << "ID Pemasok : "
+                         << k->pemasok->info.idPemasok << endl;
+                    cout << "Nama       : "
+                         << k->pemasok->info.namaPerusahaan << endl;
+                    cout << "Produk     : "
+                         << k->info.jenisProduk << endl;
+                    cout << "Stok       : "
+                         << k->info.stok << endl;
+                    cout << "------------------------" << endl;
 
-                cout << "\nTransaksi berhasil." << endl;
-                cout << "Nomor PO      : " << x.nomorPO << endl;
-                cout << "Reseller      : " << r->info.nama << endl;
-                cout << "Pemasok       : " << k->pemasok->info.namaPerusahaan << endl;
-                cout << "Produk        : " << x.namaProduk << endl;
-                cout << "Jumlah        : " << x.jumlahBarang << endl;
-                cout << "Total Biaya   : " << x.totalBiaya << endl;
-                cout << "Sisa Stok     : " << k->info.stok << endl;
+                    adaPemasok = 1;
+                }
+
+                k = k->next;
             }
-            k = k->next;
+
+            if (adaPemasok == 0) {
+                cout << "Reseller belum memiliki pemasok." << endl;
+            } else {
+                cout << "\nMasukkan ID Pemasok: ";
+                cin >> idPemasok;
+
+                pilihanKerjaSama = nullptr;
+                k = r->daftarKerjaSama.first;
+
+                while (k != nullptr) {
+                    if (k->pemasok != nullptr &&
+                        k->pemasok->info.idPemasok == idPemasok) {
+                        pilihanKerjaSama = k;
+                    }
+
+                    k = k->next;
+                }
+
+                if (pilihanKerjaSama == nullptr) {
+                    cout << "Pemasok tidak ditemukan dalam kerja sama reseller." << endl;
+                } else {
+                    cout << "\nMasukkan jumlah barang: ";
+                    cin >> jumlahBarang;
+
+                    if (jumlahBarang <= 0) {
+                        cout << "Jumlah barang harus lebih dari 0." << endl;
+                    } else if (pilihanKerjaSama->info.stok < jumlahBarang) {
+                        cout << "Stok tidak mencukupi." << endl;
+                    } else {
+                        x.nomorPO = generateNomorPO(B);
+                        x.idReseller = r->info.idReseller;
+                        x.idPemasok = pilihanKerjaSama->pemasok->info.idPemasok;
+                        x.namaProduk = pilihanKerjaSama->info.jenisProduk;
+                        x.jumlahBarang = jumlahBarang;
+                        x.totalBiaya = jumlahBarang * pilihanKerjaSama->info.hargaModal;
+                        x.tanggalPengadaan = pilihanKerjaSama->info.tanggalMulai;
+                        x.statusPengadaan = "Berhasil";
+
+                        simpanTransaksiBST(B, x);
+
+                        pilihanKerjaSama->info.stok =
+                            pilihanKerjaSama->info.stok - jumlahBarang;
+
+                        cout << "\n===== TRANSAKSI BERHASIL =====" << endl;
+                        cout << "Nomor PO      : " << x.nomorPO << endl;
+                        cout << "Reseller      : " << r->info.nama << endl;
+                        cout << "Pemasok       : "
+                             << pilihanKerjaSama->pemasok->info.namaPerusahaan << endl;
+                        cout << "Produk        : " << x.namaProduk << endl;
+                        cout << "Jumlah        : " << x.jumlahBarang << endl;
+                        cout << "Total Biaya   : " << x.totalBiaya << endl;
+                        cout << "Sisa Stok     : "
+                             << pilihanKerjaSama->info.stok << endl;
+                        cout << "Status        : " << x.statusPengadaan << endl;
+                    }
+                }
+            }
         }
-        r = r->next;
     }
-    cout << "\nTotal transaksi berhasil: "
-         << transaksiBerhasil << endl;
 }
 
 void simpanTransaksiBST(BST &B, infotypeBST x) {
