@@ -11,6 +11,7 @@ int main() {
     createBST(B);
 
     createDummy(LR, LP);
+    createDummyBST(B);
 
     menu(LR, LP, B);
 

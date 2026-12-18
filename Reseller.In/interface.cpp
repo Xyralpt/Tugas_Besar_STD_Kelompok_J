@@ -11,6 +11,7 @@ void menu(ListReseller &LR, ListPemasok &LP, BST &B) {
         cout << "2. Kelola Pemasok" << endl;
         cout << "3. Kelola Kerja Sama Pemasokan" << endl;
         cout << "4. Kelola Transaksi Pengadaan (BST)" << endl;
+        cout << "5. Implementasi Fungsi Khusus" << endl;
         cout << "0. Keluar" << endl;
         cout << "Pilih: ";
         cin >> pilih;
@@ -23,6 +24,8 @@ void menu(ListReseller &LR, ListPemasok &LP, BST &B) {
             menuKerjaSama(LR, LP);
         } else if (pilih == 4) {
             menuBST(B);
+        } else if (pilih == 5) {
+            menuKhusus(LR, B);
         } else if (pilih != 0) {
             cout << "Pilihan tidak tersedia." << endl;
         }
@@ -222,6 +225,7 @@ void menuKerjaSama(ListReseller &LR, ListPemasok &LP) {
         cout << "6. Hapus kerja sama terakhir" << endl;
         cout << "7. Cari kerja sama berdasarkan tanggal mulai" << endl;
         cout << "8. Tampilkan kerja sama milik reseller" << endl;
+        cout << "9. Tampilkan seluruh kerja sama" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
@@ -313,7 +317,28 @@ void menuKerjaSama(ListReseller &LR, ListPemasok &LP) {
             } else {
                 cout << "Reseller tidak ditemukan." << endl;
             }
-        } else if (pilih != 0) {
+        }else if (pilih == 9) {
+            r = LR.first;
+            int adaKerjaSama = 0;
+
+            while (r != nullptr) {
+                if (r->daftarKerjaSama.first != nullptr) {
+                cout << "\n==================================" << endl;
+                cout << "ID Reseller : " << r->info.idReseller << endl;
+                cout << "Nama Reseller : " << r->info.nama << endl;
+                cout << "==================================" << endl;
+
+                showKerjaSama(r->daftarKerjaSama);
+
+                adaKerjaSama = 1;
+            }
+                r = r->next;
+            }
+
+                if (adaKerjaSama == 0) {
+                cout << "Belum ada data kerja sama." << endl;
+            }
+        }else if (pilih != 0) {
             cout << "Pilihan tidak tersedia." << endl;
         }
     }
@@ -384,6 +409,38 @@ void menuBST(BST &B) {
         } else if (pilih == 7) {
             cout << "Jumlah node: " << countNode(B.first) << endl;
             cout << "Tinggi BST: " << heightBST(B.first) << endl;
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak tersedia." << endl;
+        }
+    }
+}
+
+
+void menuKhusus(ListReseller &LR, BST &B) {
+    int pilih = -1;
+
+    while (pilih != 0) {
+        cout << "\n======= MENU IMPLEMENTASI FUNGSI KHUSUS =======" << endl;
+        cout << "1. Proses transaksi pengadaan otomatis" << endl;
+        cout << "2. Tampilkan reseller dengan pengadaan terbanyak" << endl;
+        cout << "3. Tampilkan pendapatan aplikasi" << endl;
+        cout << "4. Tampilkan seluruh transaksi pengadaan (InOrder BST)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            transaksiPengadaan(LR, B);
+        } else if (pilih == 2) {
+            tampilResellerPengadaanTerbanyak(LR, B);
+        } else if (pilih == 3) {
+            tampilPendapatanAplikasi(B);
+        } else if (pilih == 4) {
+            if (isEmptyBST(B)) {
+                cout << "Belum ada transaksi pengadaan." << endl;
+            } else {
+                inOrder(B.first);
+            }
         } else if (pilih != 0) {
             cout << "Pilihan tidak tersedia." << endl;
         }

@@ -155,7 +155,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "01-01-2026";
     k.jenisProduk = "Laptop";
     k.stok = 20;
-    k.hargaModal = 5000000;
+    k.hargaModal = 5,000,000;
     k.ketentuanPembayaran = "Transfer";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -166,7 +166,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "02-01-2026";
     k.jenisProduk = "Keyboard";
     k.stok = 50;
-    k.hargaModal = 150000;
+    k.hargaModal = 150,000;
     k.ketentuanPembayaran = "Cash";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -177,7 +177,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "03-01-2026";
     k.jenisProduk = "Mouse";
     k.stok = 100;
-    k.hargaModal = 75000;
+    k.hargaModal = 75,000;
     k.ketentuanPembayaran = "Transfer";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -188,7 +188,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "04-01-2026";
     k.jenisProduk = "Monitor";
     k.stok = 15;
-    k.hargaModal = 1200000;
+    k.hargaModal = 1,200,000;
     k.ketentuanPembayaran = "Tempo";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -199,7 +199,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "05-01-2026";
     k.jenisProduk = "Headset";
     k.stok = 40;
-    k.hargaModal = 200000;
+    k.hargaModal = 200,000;
     k.ketentuanPembayaran = "Cash";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -210,7 +210,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "06-01-2026";
     k.jenisProduk = "Printer";
     k.stok = 10;
-    k.hargaModal = 1500000;
+    k.hargaModal = 1,500,000;
     k.ketentuanPembayaran = "Transfer";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -221,7 +221,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "07-01-2026";
     k.jenisProduk = "Flashdisk";
     k.stok = 80;
-    k.hargaModal = 50000;
+    k.hargaModal = 50,000;
     k.ketentuanPembayaran = "Cash";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -232,7 +232,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "08-01-2026";
     k.jenisProduk = "SSD";
     k.stok = 25;
-    k.hargaModal = 450000;
+    k.hargaModal = 450,000;
     k.ketentuanPembayaran = "Tempo";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -243,7 +243,7 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "09-01-2026";
     k.jenisProduk = "RAM";
     k.stok = 30;
-    k.hargaModal = 350000;
+    k.hargaModal = 350,000;
     k.ketentuanPembayaran = "Transfer";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
@@ -254,9 +254,134 @@ void createDummy(ListReseller &LR, ListPemasok &LP) {
     k.tanggalMulai = "10-01-2026";
     k.jenisProduk = "Webcam";
     k.stok = 20;
-    k.hargaModal = 275000;
+    k.hargaModal = 275,000;
     k.ketentuanPembayaran = "Cash";
     pk = allocateKerjaSama(k, pp);
     insertLastKerjaSama(pr->daftarKerjaSama, pk);
 }
 
+// Membuat data dummy transaksi pengadaan untuk BST
+void createDummyBST(BST &B) {
+    infotypeBST data;
+    adrBST p;
+
+    // Transaksi 1
+    data.nomorPO = "PO00005";
+    data.idReseller = "R001";
+    data.idPemasok = "P001";
+    data.namaProduk = "Laptop";
+    data.jumlahBarang = 2;
+    data.totalBiaya = 1,000,0000;
+    data.tanggalPengadaan = "11-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 2
+    data.nomorPO = "PO00002";
+    data.idReseller = "R002";
+    data.idPemasok = "P002";
+    data.namaProduk = "Keyboard";
+    data.jumlahBarang = 5;
+    data.totalBiaya = 75,0000;
+    data.tanggalPengadaan = "12-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 3
+    data.nomorPO = "PO00008";
+    data.idReseller = "R001";
+    data.idPemasok = "P001";
+    data.namaProduk = "Laptop";
+    data.jumlahBarang = 1;
+    data.totalBiaya = 500,0000;
+    data.tanggalPengadaan = "13-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 4
+    data.nomorPO = "PO00001";
+    data.idReseller = "R003";
+    data.idPemasok = "P003";
+    data.namaProduk = "Mouse";
+    data.jumlahBarang = 10;
+    data.totalBiaya = 750,000;
+    data.tanggalPengadaan = "14-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 5
+    data.nomorPO = "PO00003";
+    data.idReseller = "R004";
+    data.idPemasok = "P004";
+    data.namaProduk = "Monitor";
+    data.jumlahBarang = 2;
+    data.totalBiaya = 2,400,000;
+    data.tanggalPengadaan = "15-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 6
+    data.nomorPO = "PO00007";
+    data.idReseller = "R001";
+    data.idPemasok = "P001";
+    data.namaProduk = "Laptop";
+    data.jumlahBarang = 1;
+    data.totalBiaya = 5,000,000;
+    data.tanggalPengadaan = "16-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 7
+    data.nomorPO = "PO00009";
+    data.idReseller = "R005";
+    data.idPemasok = "P005";
+    data.namaProduk = "Headset";
+    data.jumlahBarang = 4;
+    data.totalBiaya = 800,000;
+    data.tanggalPengadaan = "17-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 8
+    data.nomorPO = "PO00006";
+    data.idReseller = "R006";
+    data.idPemasok = "P006";
+    data.namaProduk = "Printer";
+    data.jumlahBarang = 1;
+    data.totalBiaya = 1,500,000;
+    data.tanggalPengadaan = "18-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 9
+    data.nomorPO = "PO00004";
+    data.idReseller = "R002";
+    data.idPemasok = "P002";
+    data.namaProduk = "Keyboard";
+    data.jumlahBarang = 3;
+    data.totalBiaya = 450,000;
+    data.tanggalPengadaan = "19-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+
+    // Transaksi 10
+    data.nomorPO = "PO00010";
+    data.idReseller = "R007";
+    data.idPemasok = "P007";
+    data.namaProduk = "Flashdisk";
+    data.jumlahBarang = 10;
+    data.totalBiaya = 500,000;
+    data.tanggalPengadaan = "20-01-2026";
+    data.statusPengadaan = "Berhasil";
+    p = allocateNode(data);
+    insertNode(B.first, p);
+}

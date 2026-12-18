@@ -48,4 +48,6 @@ adrBST findMax(adrBST root);
 int heightBST(adrBST root);
 int countNode(adrBST root);
 
+void tampilInfoTransaksi(infotypeBST data);
+
 #endif // NILAIBST_H_INCLUDED

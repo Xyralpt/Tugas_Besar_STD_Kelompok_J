@@ -82,9 +82,6 @@ void showReseller(ListReseller L) {
         cout << "Nama        : " << p->info.nama << endl;
         cout << "Kontak      : " << p->info.kontak << endl;
 
-        cout << "\nDaftar Kerja Sama:" << endl;
-        showKerjaSama(p->daftarKerjaSama);
-
         p = p->next;
     }
 }
